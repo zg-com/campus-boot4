@@ -1,0 +1,27 @@
+server:
+  port: 9090
+
+# 连接数据库配置
+spring:
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+  ai:
+    openai:
+      base-url: https://open.bigmodel.cn/api/paas/v4
+      api-key: ${ZHIPU_API_KEY}
+      chat:
+        model: glm-5.4
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ai_school?serverTimezone=Asia/Shanghai
+    username: root
+    password: 200504
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  configuration:
+    # 控制台输出SQL日志
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
