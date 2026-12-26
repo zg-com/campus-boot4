@@ -7,12 +7,32 @@ spring:
     encoding:
       charset: UTF-8
       force: true
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
   ai:
     openai:
       base-url: https://open.bigmodel.cn/api/paas/v4
       api-key: ${ZHIPU_API_KEY}
       chat:
         model: glm-5.4
+      embedding:
+        embeddings-path: /embeddings
+        options:
+          model: embedding-3
+          dimensions: 1024
+    vectorstore:
+      milvus:
+        client:
+          host: "zgnas.com.cn"
+          port: 19530
+          username: "root"
+        databaseName: "default"
+        collectionName: "campus_knowledge" # 集合名（类比 MySQL 的表名）
+        embeddingDimension: 1024           # 必须和上面 embedding-3 的 dimensions 完全一致
+        indexType: IVF_FLAT
+        metricType: COSINE                 # 余弦相似度，最适合中文语义匹配
+        initialize-schema: true            # 项目启动时如果集合不存在，自动帮我们建好
 
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
